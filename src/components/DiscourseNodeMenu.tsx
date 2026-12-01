@@ -205,27 +205,38 @@ export const getModifiersFromCombo = (comboKey: IKeyCombo) => {
   ].filter(Boolean);
 };
 
+export const getPersonalNodeMenuTrigger = (
+  extensionAPI: OnloadArgs["extensionAPI"]
+): IKeyCombo => {
+  const value = extensionAPI.settings.get("personal-node-menu-trigger");
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const { key, modifiers } = value;
+    if (typeof key === "string" && typeof modifiers === "number") {
+      return { key, modifiers };
+    }
+  }
+  return { key: "", modifiers: 0 };
+};
+
 export const NodeMenuTriggerComponent = (
   extensionAPI: OnloadArgs["extensionAPI"]
 ) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isActive, setIsActive] = useState(false);
-  const [comboKey, setComboKey] = useState<IKeyCombo>(
-    () =>
-      (extensionAPI.settings.get(
-        "personal-node-menu-trigger"
-      ) as IKeyCombo) || { modifiers: 0, key: "" }
+  const [comboKey, setComboKey] = useState(() =>
+    getPersonalNodeMenuTrigger(extensionAPI)
   );
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       e.stopPropagation();
       e.preventDefault();
-      const comboObj = getKeyCombo(e.nativeEvent);
-      if (!comboObj.key) return;
+      const { key, modifiers } = getKeyCombo(e.nativeEvent);
+      if (!key) return;
 
-      setComboKey({ key: comboObj.key, modifiers: comboObj.modifiers });
-      extensionAPI.settings.set("personal-node-menu-trigger", comboObj);
+      const combo = { key, modifiers };
+      setComboKey(combo);
+      extensionAPI.settings.set("personal-node-menu-trigger", combo);
     },
     [extensionAPI]
   );

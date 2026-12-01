@@ -185,7 +185,6 @@ const DefaultFilters = (extensionAPI: OnloadArgs["extensionAPI"]) => () => {
               },
             };
             setFilters(newFilters);
-            extensionAPI.settings.set("default-filters", newFilters);
             setNewColumn("");
           }}
         />

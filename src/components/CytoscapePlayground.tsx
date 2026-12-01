@@ -521,13 +521,17 @@ const CytoscapePlayground = ({
     typeof window.roamAlphaAPI.data.addPullWatch
   >(
     (pullPattern, entityId, onWatch) => {
-      window.roamAlphaAPI.data.addPullWatch(pullPattern, entityId, onWatch);
+      const registration = window.roamAlphaAPI.data.addPullWatch(
+        pullPattern,
+        entityId,
+        onWatch
+      );
       watches.current.add({
         pullPattern,
         entityId,
         onWatch,
       });
-      return true;
+      return registration;
     },
     [watches]
   );
