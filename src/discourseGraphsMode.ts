@@ -25,7 +25,11 @@ import getDiscourseNodes from "./utils/getDiscourseNodes";
 import refreshConfigTree from "./utils/refreshConfigTree";
 import getBasicTreeByParentUid from "roamjs-components/queries/getBasicTreeByParentUid";
 import getSettingValueFromTree from "roamjs-components/util/getSettingValueFromTree";
-import { getModifiersFromCombo, render } from "./components/DiscourseNodeMenu";
+import {
+  getModifiersFromCombo,
+  getPersonalNodeMenuTrigger,
+  render,
+} from "./components/DiscourseNodeMenu";
 import { render as discourseOverlayRender } from "./components/DiscourseContextOverlay";
 import { render as previewRender } from "./components/LivePreview";
 import { render as renderReferenceContext } from "./components/ReferenceContext";
@@ -57,7 +61,6 @@ import fireQuery from "./utils/fireQuery";
 import { render as renderGraphOverviewExport } from "./components/ExportDiscourseContext";
 import { Condition, QBClause } from "./utils/types";
 import { DiscourseExportResult } from "./utils/getExportTypes";
-import { IKeyCombo } from "@blueprintjs/core";
 
 export const SETTING = "discourse-graphs";
 
@@ -728,11 +731,8 @@ const initializeDiscourseGraphsMode = async (args: OnloadArgs) => {
         key: "trigger",
         defaultValue: "\\",
       }).trim();
-      const personalTriggerCombo =
-        (args.extensionAPI.settings.get(
-          "personal-node-menu-trigger"
-        ) as IKeyCombo) || undefined;
-      const personalTrigger = personalTriggerCombo?.key;
+      const personalTriggerCombo = getPersonalNodeMenuTrigger(args.extensionAPI);
+      const personalTrigger = personalTriggerCombo.key;
       const personalModifiers = getModifiersFromCombo(personalTriggerCombo);
 
       const keydownListener = (e: KeyboardEvent) => {
